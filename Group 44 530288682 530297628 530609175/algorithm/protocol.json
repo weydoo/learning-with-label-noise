@@ -1,0 +1,27 @@
+{
+  "name": "COMP5328 Assignment 2 frozen evaluation protocol",
+  "approved": true,
+  "approval_note": "Approved before any final clean-test scores, based only on noisy-label pilot timing. Frozen 1 November 2026.",
+  "datasets": [
+    {"name": "FashionMNIST0.3", "file": "FashionMNIST0.3.npz", "known_transition": "fashion_0.3"},
+    {"name": "FashionMNIST0.6", "file": "FashionMNIST0.6.npz", "known_transition": "fashion_0.6"},
+    {"name": "CIFAR", "file": "CIFAR.npz", "known_transition": null}
+  ],
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109],
+  "split": {"validation_fraction": 0.2},
+  "training": {
+    "epochs": 10,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "device": "auto",
+    "cpu_threads": 4,
+    "gce_q": 0.7
+  },
+  "warmup_epochs": 6,
+  "estimator": {"quantile": 0.97, "band_width": 0.02, "min_anchor_count": 8, "trim_fraction": 0.1},
+  "methods": ["forward", "gce"],
+  "model_selection": "Minimum noisy-validation objective within each method; no clean test labels consulted.",
+  "test_evaluation": "Once per final selected forward/GCE model and split, after both fits complete."
+}
